@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Core Layout Prototype</title>
+    <style>
+      :root {
+        --side: 320px;
+        --props: 300px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        display: grid;
+        grid-template-columns: var(--side) 1fr var(--props);
+        height: 100vh;
+      }
+      #panel {
+        padding: 12px;
+        border-right: 1px solid #e5e5e5;
+        overflow: auto;
+      }
+      #app {
+        position: relative;
+        background: #f7f7f9;
+      }
+      #props {
+        padding: 12px;
+        border-left: 1px solid #e5e5e5;
+        overflow: auto;
+      }
+      h2 {
+        margin: 6px 0 12px;
+      }
+      label {
+        display: block;
+        margin: 12px 0 6px;
+        font-weight: 600;
+      }
+      input[type="range"] {
+        width: 100%;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 8px;
+      }
+      .row {
+        margin: 6px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .pill {
+        display: inline-block;
+        background: #eef;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-right: 6px;
+        font-size: 12px;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+      .muted {
+        color: #666;
+        font-size: 12px;
+      }
+      .kv {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .kv span:nth-child(1) {
+        color: #666;
+      }
+      button {
+        margin-top: 12px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .button-group {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .button-group button {
+        flex: 1;
+        margin-top: 0;
+      }
+      .export-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e5e5;
+      }
+      .export-section h3 {
+        margin: 0 0 12px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .info-link {
+        display: inline-block;
+        padding: 8px 12px;
+        background: #dbeafe;
+        color: #1e40af;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid #bfdbfe;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .info-link:hover {
+        background: #bfdbfe;
+        border-color: #93c5fd;
+      }
+      .info-link::before {
+        content: "📘 ";
+        margin-right: 4px;
+      }
+      .action-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .action-buttons button,
+      .action-buttons .info-link {
+        flex: 1;
+        margin-top: 0;
+        text-align: center;
+      }
+      .value {
+        font-variant-numeric: tabular-nums;
+      }
+      .navigation-hints {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        padding: 8px 12px;
+        font-size: 11px;
+        color: #666;
+        pointer-events: none;
+        user-select: none;
+      }
+      .navigation-hints h4 {
+        margin: 0 0 6px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #555;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      }
+      .navigation-hints ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .navigation-hints li {
+        margin: 4px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .navigation-hints kbd {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: ui-monospace, monospace;
+        font-size: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        min-width: 60px;
+        text-align: center;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+      .navigation-hints span {
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      }
+
+      #props h3 {
+        margin: 6px 0 12px;
+      }
+      .props-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .props-table th,
+      .props-table td {
+        padding: 6px 8px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+      }
+      .props-table th {
+        width: 40%;
+        color: #555;
+        font-weight: 600;
+      }
+    </style>
+    <script type="module" crossorigin src="/core-site/assets/index-CH4Rpsnn.js"></script>
+  </head>
+  <body>
+    <div id="panel">
+      <h2>Core Layout Prototype</h2>
+
+      <label>Building Height (m)</label>
+      <div class="row">
+        <input id="bh" type="range" min="3" max="120" step="1" value="12" />
+        <span class="value" id="bhVal">12.0</span>
+      </div>
+
+      <label>Floor-to-Floor Height (m)</label>
+      <div class="row">
+        <input
+          id="f2f"
+          type="range"
+          min="2.5"
+          max="6.0"
+          step="0.1"
+          value="3.0"
+        />
+        <span class="value" id="f2fVal">3.0</span>
+      </div>
+
+      <label>Corridor Width (m)</label>
+      <div class="row">
+        <input
+          id="cw"
+          type="range"
+          min="1.2"
+          max="3.0"
+          step="0.1"
+          value="1.5"
+        />
+        <span class="value" id="cwVal">1.5</span>
+      </div>
+
+      <label>Corridor Loading</label>
+      <div class="row" style="gap: 12px">
+        <label
+          style="
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          "
+        >
+          <input
+            type="radio"
+            name="corridorMode"
+            id="modeDouble"
+            value="double"
+            checked
+          />
+          Doubly-loaded
+        </label>
+        <label
+          style="
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          "
+        >
+          <input
+            type="radio"
+            name="corridorMode"
+            id="modeSingle"
+            value="single"
+          />
+          Singly-loaded
+        </label>
+      </div>
+
+      <div class="kv">
+        <span>Calculated Floors</span
+        ><span class="value" id="floorsOut">0</span>
+      </div>
+
+      <label>Units per Floor</label>
+      <input id="upf" type="number" min="0" step="1" value="10" />
+
+      <div class="kv">
+        <span>Total Units</span><span class="value" id="unitsOut">0</span>
+      </div>
+
+      <div class="action-buttons">
+        <button id="gen">Generate</button>
+        <a href="regulations.html" class="info-link" target="_blank">View Regulations</a>
+      </div>
+
+      <div class="export-section">
+        <h3>Export 3D Model</h3>
+        <div class="button-group">
+          <button id="exportGltf" disabled>glTF (.gltf)</button>
+          <button id="exportGlb" disabled>GLB (.glb)</button>
+        </div>
+        <p class="muted" style="margin-top: 8px; font-size: 11px;">
+          Export the generated core layout as a 3D model file
+        </p>
+      </div>
+
+      <div class="row" style="margin-top: 10px">
+        <span class="pill">Lifts</span><span class="pill">Shafts</span
+        ><span class="pill">Stairs</span>
+      </div>
+      <pre id="info" class="mono"></pre>
+      <p class="muted">
+        Tip: Floors = <code>floor(BuildingHeight / FloorToFloor)</code>.
+      </p>
+    </div>
+
+    <div id="app">
+      <div class="navigation-hints">
+        <h4>Navigation</h4>
+        <ul>
+          <li><kbd>Left Click</kbd> <span>Rotate</span></li>
+          <li><kbd>Right Click</kbd> <span>Pan</span></li>
+          <li><kbd>Scroll</kbd> <span>Zoom</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <aside id="props">
+      <h3>Properties</h3>
+      <div id="propsContent" class="mono">
+        Click a lift/shaft/stair to see details.
+      </div>
+    </aside>
+
+  </body>
+</html>

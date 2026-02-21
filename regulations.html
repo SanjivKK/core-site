@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UK Core Design Regulations - Core Layout</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #f9fafb;
+      }
+      .header {
+        background: #1e3a8a;
+        color: white;
+        padding: 24px 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .header h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .header p {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 32px 20px;
+      }
+      .section {
+        background: white;
+        border-radius: 8px;
+        padding: 32px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #1e3a8a;
+        font-size: 24px;
+        margin: 0 0 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #e5e7eb;
+      }
+      h3 {
+        color: #1e40af;
+        font-size: 18px;
+        margin: 24px 0 12px;
+      }
+      ul {
+        margin: 0 0 16px;
+        padding-left: 24px;
+      }
+      li {
+        margin: 10px 0;
+      }
+      strong {
+        color: #1e3a8a;
+        font-weight: 600;
+      }
+      .note {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        padding: 16px;
+        margin: 20px 0;
+        border-radius: 4px;
+      }
+      .note strong {
+        color: #92400e;
+      }
+      .highlight {
+        background: #dbeafe;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-weight: 500;
+      }
+      .references {
+        background: #f3f4f6;
+        padding: 20px;
+        border-radius: 6px;
+        margin-top: 32px;
+      }
+      .references h3 {
+        margin-top: 0;
+        color: #374151;
+      }
+      .references ol {
+        font-size: 13px;
+        color: #4b5563;
+      }
+      .references a {
+        color: #1e40af;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Core Design Rules (UK Standards)</h1>
+      <p>Comprehensive regulations for residential building core design in the United Kingdom</p>
+    </div>
+
+    <div class="container">
+      <!-- Lift Requirements -->
+      <div class="section">
+        <h2>Lift/Elevator Requirements (UK)</h2>
+
+        <ul>
+          <li>
+            <strong>Provision of Lifts:</strong> In residential buildings of three or more storeys, at least one passenger lift should be provided to ensure step-free access for all users (as per Approved Document M guidance). Buildings two storeys or less (ground + one floor) typically do not require a lift under accessibility standards for dwellings.
+          </li>
+
+          <li>
+            <strong>Number of Lifts:</strong> Provide a minimum of <span class="highlight">two lifts</span> if the building contains <span class="highlight">30 or more flats</span> above ground floor or exceeds about <span class="highlight">6 storeys</span>, whichever condition is met first<sup>[1]</sup>. This is to ensure redundancy – if one lift is out of service, residents still have access.
+            <br><br>
+            <em>Design Tip:</em> For every additional ~90–100 units beyond the first 30, consider adding another lift to maintain reasonable waiting times and capacity.
+          </li>
+
+          <li>
+            <strong>Lift Size and Accessibility:</strong> Each lift should meet wheelchair accessibility requirements per Approved Document M. The minimum internal car size is about <span class="highlight">1100 mm × 1400 mm</span> (standard 8-person lift)<sup>[2]</sup>, providing space for a wheelchair user and companion. Doors should have a clear opening of at least 800 mm. Controls, signage, and lighting must comply with BS 8300 for inclusive design.
+          </li>
+
+          <li>
+            <strong>Firefighting Lift:</strong> If the building's top floor is over <span class="highlight">18 m</span> above fire service access level (a typical high-rise threshold in UK), include at least one firefighting lift within a protected shaft<sup>[3]</sup>. A firefighting lift must be designed per BS EN 81-72 (or equivalent), with features such as an emergency power supply, special control mode for fire services, and a robust fire-protected lobby.
+            <br><br>
+            <em>Dimension:</em> A firefighters' lift should have a minimum car size of <span class="highlight">1100 mm × 1400 mm</span> (w × d) to accommodate fire personnel and equipment<sup>[4]</sup>.
+          </li>
+
+          <li>
+            <strong>Stretcher-Capable Lift:</strong> In taller buildings or those serving many units, at least one lift (often the firefighting lift) should be sized to accommodate a stretcher or ambulance trolley. BS EN 81-72 recommends a larger car — roughly <span class="highlight">1100 mm wide × 2100 mm deep</span> — if the lift may be used for casualty evacuation<sup>[5]</sup>. Providing a stretcher-capable lift ensures emergency services can evacuate an immobile person during a medical emergency or fire.
+          </li>
+        </ul>
+
+        <div class="note">
+          <strong>Note:</strong> The lift-to-unit ratios above can be adjusted in design for efficiency, but code minima (e.g. when a lift is required, or when a second lift is needed for high unit counts/high-rise buildings) are non-negotiable constraints in any feasibility study.
+        </div>
+      </div>
+
+      <!-- Staircase Design -->
+      <div class="section">
+        <h2>Staircase Design and Egress (UK)</h2>
+
+        <h3>Standard Residential Stair Core</h3>
+        <ul>
+          <li>A typical stair serving residential floors (with floor-to-floor height ~3 m) can fit in a shaft about <span class="highlight">2270 mm × 3340 mm</span>. This accommodates two straight flights of ~1.0 m width with a small landing in between<sup>[6][7]</sup>. This configuration is suitable for regular apartment stairs, allowing comfortable access and meeting minimum space requirements for landings and headroom.</li>
+        </ul>
+
+        <h3>Fire Escape Stair (Exit Below Landing)</h3>
+        <ul>
+          <li>If an escape route requires an exit door beneath a landing, additional headroom clearance (~2 m) must be provided under the stair. In practice, this results in a deeper stair shaft. For example, a design with an under-landing exit may need an overall well depth of around <span class="highlight">4460 mm</span> to achieve the 2 m clear headroom below the landing<sup>[6][8]</sup>. This ensures compliance with egress requirements (no obstruction or head strike risk at the lower exit).</li>
+        </ul>
+
+        <h3>Stair Width</h3>
+        <ul>
+          <li>Minimum clear width for common stairs in flats or public buildings is generally <span class="highlight">1000–1100 mm</span> (1100 mm is often used for residential apartments) to allow safe two-way passage during evacuations<sup>[9]</sup>. Handrails or projections can affect effective width; refer to Approved Document K for detailed guidance on measurements.</li>
+        </ul>
+
+        <h3>Risers and Treads (Approved Doc K & BS 5395)</h3>
+        <p>Stair geometry must adhere to UK limits for safety and comfort:</p>
+        <ul>
+          <li>
+            <strong>Riser height:</strong> Between 150 mm and 220 mm for private stairs (within a single dwelling). However, for shared access or escape stairs serving multiple dwellings, a lower maximum riser is recommended — typically <span class="highlight">170 mm max</span> for better safety on evacuation stairs<sup>[9][10]</sup>.
+          </li>
+          <li>
+            <strong>Tread depth (Going):</strong> Between 220 mm and 300 mm on private stairs. Stairs serving more than one dwelling or forming an escape route should have deeper treads, usually at least <span class="highlight">250 mm going</span><sup>[11]</sup> for a secure foothold during descent.
+          </li>
+          <li>
+            <strong>Pitch and formula:</strong> The relationship between rise (R) and going (G) must satisfy <span class="highlight">2R + G = 550 mm to 700 mm</span><sup>[12][13]</sup>. This ensures a reasonable stair pitch (angle). In practice, private residential stairs often approach the steeper end (up to ~42° pitch), whereas communal or escape stairs are shallower (max ~38°) for ease of use by a wide range of people.
+          </li>
+          <li>
+            <strong>Headroom:</strong> A minimum headroom of <span class="highlight">2 m</span> is required above any stair tread or landing (per Approved Document K) to prevent collisions. This is especially pertinent in designs with winders or curved flights.
+          </li>
+          <li>
+            <strong>Handrails and Guards:</strong> All stairs must have secure handrails (both sides for wide or public stairs) between 900 mm and 1000 mm above pitch line, and guardings such that no gap exceeds 100 mm (to prevent falls, as per Approved Document K). These details ensure compliance with UK fall protection standards.
+          </li>
+        </ul>
+
+        <h3>Escape Stair Provision (High-Rises)</h3>
+        <ul>
+          <li>New high-rise residential buildings in the UK will be required to have at least <span class="highlight">two separate escape staircases</span> if they exceed a certain height. Current regulatory changes (effective from 2026) set the threshold at <span class="highlight">18 m or taller</span> for residential buildings – such buildings must be designed with two independent stair shafts for evacuation<sup>[14]</sup>. (Previously, a single staircase was allowed up to 30 m, but safety standards are now stricter.) Designers should incorporate a second stair core in high-rise schemes to meet these fire safety requirements.</li>
+        </ul>
+      </div>
+
+      <!-- Firefighting Shaft -->
+      <div class="section">
+        <h2>Firefighting Shaft and Rising Mains</h2>
+
+        <h3>Firefighting Shaft</h3>
+        <ul>
+          <li>In buildings with any floor above <span class="highlight">18 m</span> from fire service access, a dedicated firefighting shaft is required<sup>[15]</sup>. A firefighting shaft typically comprises a protected stairway, a firefighting lift, and a fire-fighting lobby with a dry or wet riser (fire hydrant system) within. The shaft must be enclosed in fire-resisting construction (e.g. minimum 2 hours fire resistance for high-rise residential) to protect firefighters and evacuees. Ventilation (natural or mechanical) is required for the firefighting lobby to clear smoke<sup>[16]</sup>. These provisions follow Approved Document B and BS 9999/BS 9991 guidance for fire safety in buildings.</li>
+        </ul>
+
+        <h3>Dry and Wet Risers (BS 9990)</h3>
+        <p>Provide an in-building fire main (rising fire hydrant pipe) per BS 9990 in tall buildings:</p>
+        <ul>
+          <li>If the building's height is <strong>> 18 m but < 50 m</strong> (up to ~16 floors), a <span class="highlight">dry riser</span> is typically acceptable<sup>[17]</sup>. A dry riser is an empty vertical pipe with inlet breechings at ground level; fire services pump water into it during an incident<sup>[18]</sup>.</li>
+          <li>If the building height is <strong>≥ 50 m</strong> (approximately 17 floors or more), a <span class="highlight">wet riser</span> must be installed<sup>[19]</sup>. Wet risers are kept full of water and pressurized via pumps and tanks, ensuring immediate water supply at upper levels.</li>
+          <li>The dry/wet riser includes landing valves (outlets) on each floor within the firefighting shaft for fire crews to connect hoses. The design and installation should strictly follow BS 9990 Code of Practice for non-automatic fire-fighting systems.</li>
+        </ul>
+
+        <h3>Firefighting Lobby</h3>
+        <ul>
+          <li>Each floor served by a firefighting lift should have a firefighting lobby or vestibule, enclosed in fire-resisting construction, between the lift/stair and the rest of the floor. This lobby (minimum area and dimensions as per ADB/BS9999) acts as a buffer against smoke and heat. It must either have an openable external window of at least 1.5 m² or be ventilated by a smoke shaft system for smoke control<sup>[20]</sup>.</li>
+        </ul>
+      </div>
+
+      <!-- Waste Disposal -->
+      <div class="section">
+        <h2>Waste Disposal (Refuse Chutes)</h2>
+
+        <h3>Refuse Chute Provision</h3>
+        <ul>
+          <li>High-rise residential buildings often include a refuse chute system to allow convenient and sanitary disposal of garbage from each floor. Any refuse chute installation should comply with BS 5906:2005 (Waste Management in Buildings – Code of Practice). Local building guidance (e.g. Approved Document H) also encourages adequate waste storage and disposal facilities for new developments.</li>
+        </ul>
+
+        <h3>Chute Design</h3>
+        <ul>
+          <li>A standard chute of <span class="highlight">≈600 mm diameter</span> is recommended for modern residential buildings to accommodate common waste bags without frequent blockages<sup>[21]</sup>. The chute is typically constructed of steel and runs vertically through the building, opening into a sealed refuse collection room or bin at the base. Allow about 900 mm diameter clearance per floor for the chute penetration and proper installation<sup>[21]</sup>.</li>
+        </ul>
+
+        <h3>Fire Safety for Chutes</h3>
+        <p>Refuse chutes must be designed with fire and smoke containment in mind, since they penetrate multiple floors:</p>
+        <ul>
+          <li>Hopper doors (the intake doors on each floor) should be fire-rated self-closing hatches with smoke seals and intumescent strips<sup>[22][23]</sup>. This prevents fire or smoke from traveling up the chute if a fire occurs in the refuse area or a tenant accidentally disposes of burning material.</li>
+          <li>The bottom of the chute is fitted with a robust fire closure plate (typically 6 mm steel per BS 1703 specifications<sup>[24]</sup>) that automatically seals if a fire is detected in the bin room, containing the fire.</li>
+          <li>The chute should be vented at the top (usually through the roof) to allow heat and smoke to exhaust safely and reduce pressure in case of fire, as well as to minimize odors<sup>[25]</sup>.</li>
+          <li>Sprinklers or automatic fire suppression may be recommended inside refuse chutes and bins in some designs, although this is not explicitly mandated in all cases – designers should consult BS 5906 and local fire authority guidance.</li>
+        </ul>
+
+        <h3>Maintenance Access</h3>
+        <ul>
+          <li>Ensure the design includes safe access doors for clearing blockages and periodic cleaning of the chute (which should be done regularly to avoid buildup of waste). Maintenance points are typically provided at the top or at bends in the chute, with lockable service doors.</li>
+        </ul>
+
+        <div class="note">
+          <strong>Summary:</strong> By following the above core rules adapted to UK standards – using Approved Documents B, K, M and relevant British Standards (BS 8300, BS 9990, BS 5906, etc.) – designers can create code-compliant core layouts for lifts, stairs, fire safety systems, and waste management in residential buildings. These guidelines are intended for feasibility studies and generative design tools, ensuring that any automated layout respects critical UK building regulations from the outset.
+        </div>
+      </div>
+
+      <!-- References -->
+      <div class="references">
+        <h3>References</h3>
+        <ol>
+          <li>Lift Requirements for UK Residential Buildings | Stannah Lifts<br>
+            <a href="https://blog.stannahlifts.co.uk/lifts-for-housing-developments">https://blog.stannahlifts.co.uk/lifts-for-housing-developments</a>
+          </li>
+          <li>The Ultimate Guide To Lift Regulations | Sheridan Lifts<br>
+            <a href="https://www.sheridanlifts.com/blog/the-ultimate-guide-to-lift-regulations/">https://www.sheridanlifts.com/blog/the-ultimate-guide-to-lift-regulations/</a>
+          </li>
+          <li>Commercial Considerations | FDS Contracting (FDS)<br>
+            <a href="https://www.fdscontracting.co.uk/news/commercial-considerations/">https://www.fdscontracting.co.uk/news/commercial-considerations/</a>
+          </li>
+          <li>A simple guide to the requirements for Firefighting Lifts - Blog - Cundall<br>
+            <a href="https://www.cundall.com/ideas/blog/a-simple-guide-to-the-requirements-for-firefighting-lifts">https://www.cundall.com/ideas/blog/a-simple-guide-to-the-requirements-for-firefighting-lifts</a>
+          </li>
+          <li>BS EN 81-72:2015 - Nobelcert.com<br>
+            <a href="https://nobelcert.com/DataFiles/FreeUpload/EN%2081-72-2015.pdf">https://nobelcert.com/DataFiles/FreeUpload/EN%2081-72-2015.pdf</a>
+          </li>
+          <li>Approved Document K<br>
+            <a href="https://www.labc.co.uk/sites/default/files/EXT.Approved-Document-K-Protection-from-falling-collision-%26-impact.JMCN_.v1.030417.pdf">https://www.labc.co.uk/sites/default/files/EXT.Approved-Document-K-Protection-from-falling-collision-%26-impact.JMCN_.v1.030417.pdf</a>
+          </li>
+          <li>Understanding the geometry of a comfortable staircase<br>
+            <a href="https://www.practicalarchitecture.com/blog/the-geometry-of-a-comfortable-staircase">https://www.practicalarchitecture.com/blog/the-geometry-of-a-comfortable-staircase</a>
+          </li>
+          <li>UK government sets out criteria for second staircases - MODUS | RICS<br>
+            <a href="https://ww3.rics.org/uk/en/journals/built-environment-journal/second-staircases-new-tall-residential-buildings.html">https://ww3.rics.org/uk/en/journals/built-environment-journal/second-staircases-new-tall-residential-buildings.html</a>
+          </li>
+          <li>bafsa.org.uk<br>
+            <a href="https://www.bafsa.org.uk/assets/Downloads/BIF21WetDryRiser.pdf">https://www.bafsa.org.uk/assets/Downloads/BIF21WetDryRiser.pdf</a>
+          </li>
+          <li>How to Specify a Refuse Chute for New-Build High-Risk Buildings<br>
+            <a href="https://hydrochute.co.uk/how-to-specify-a-refuse-chute-for-new-build-hrbs-high-risk-buildings/">https://hydrochute.co.uk/how-to-specify-a-refuse-chute-for-new-build-hrbs-high-risk-buildings/</a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </body>
+</html>
